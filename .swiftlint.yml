@@ -1,0 +1,56 @@
+included:
+  - PremiumBricks
+  - PremiumBricksTests
+
+opt_in_rules:
+  - closure_spacing
+  - contains_over_first_not_nil
+  - empty_count
+  - empty_string
+  - explicit_init
+  - first_where
+  - force_unwrapping
+  - implicit_return
+  - last_where
+  - modifier_order
+  - multiline_arguments
+  - multiline_parameters
+  - operator_usage_whitespace
+  - private_swiftui_state
+  - redundant_nil_coalescing
+  - sorted_imports
+  - toggle_bool
+  - trailing_closure
+  - type_contents_order
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+  - vertical_whitespace_opening_braces
+  - yoda_condition
+
+trailing_comma:
+  mandatory_comma: true
+
+trailing_closure:
+  only_single_muted_parameter: true
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_comments: true
+
+identifier_name:
+  excluded:
+    - id
+
+type_contents_order:
+  order:
+    - case
+    - [type_alias, associated_type]
+    - type_property
+    - instance_property
+    - initializer
+    - type_method
+    - other_method
+    - subscript
+    - subtype
+    - deinitializer
