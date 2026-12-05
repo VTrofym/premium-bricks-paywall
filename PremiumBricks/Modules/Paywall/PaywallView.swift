@@ -9,7 +9,7 @@ import SwiftUI
 
 struct PaywallView: View {
     @ObservedObject var viewModel: PaywallViewModel
-    @Environment(\.dismiss) private var dismiss
+    @State private var isShowingCloseAlert = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -42,6 +42,25 @@ struct PaywallView: View {
             }
         }
         .background(.backgroundPrimary)
+        .disabled(viewModel.isBusy)
+        .alert(viewModel.resultTitle, isPresented: isShowingResult) {
+            resultActions
+        } message: {
+            Text(viewModel.resultMessage)
+        }
+        .alert("Paywall closed", isPresented: $isShowingCloseAlert) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    private var isShowingResult: Binding<Bool> {
+        Binding {
+            viewModel.isShowingResult
+        } set: { isPresented in
+            if !isPresented {
+                viewModel.dismissResult()
+            }
+        }
     }
 
     private var closeButton: some View {
@@ -53,8 +72,25 @@ struct PaywallView: View {
         .padding(.trailing, 16)
     }
 
+    @ViewBuilder
+    private var resultActions: some View {
+        switch viewModel.state {
+        case .failed(.purchaseFailed):
+            Button("Retry", action: retry)
+            Button("Cancel", role: .cancel) {}
+        case .succeeded, .failed(.nothingToRestore), .idle, .purchasing, .restoring:
+            Button("OK", role: .cancel) {}
+        }
+    }
+
     private func close() {
-        dismiss()
+        isShowingCloseAlert = true
+    }
+
+    private func retry() {
+        Task {
+            await viewModel.purchase()
+        }
     }
 }
 

@@ -13,7 +13,16 @@ struct PaywallFooterView: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Button("Restore Purchases", action: restore)
+            Button(action: restore) {
+                ZStack {
+                    Text("Restore Purchases")
+                        .opacity(viewModel.state == .restoring ? 0 : 1)
+                    if viewModel.state == .restoring {
+                        ProgressView()
+                            .controlSize(.small)
+                    }
+                }
+            }
             Button("Terms of Use") {
                 open("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
             }

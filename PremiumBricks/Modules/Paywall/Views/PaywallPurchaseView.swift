@@ -14,8 +14,17 @@ struct PaywallPurchaseView: View {
         VStack(spacing: 12) {
             plans
             VStack(spacing: 6) {
-                Button(viewModel.ctaTitle, action: purchase)
-                    .buttonStyle(.primary)
+                Button(action: purchase) {
+                    ZStack {
+                        Text(viewModel.ctaTitle)
+                            .opacity(viewModel.state == .purchasing ? 0 : 1)
+                        if viewModel.state == .purchasing {
+                            ProgressView()
+                                .tint(.white)
+                        }
+                    }
+                }
+                .buttonStyle(.primary)
                 conditions
             }
         }

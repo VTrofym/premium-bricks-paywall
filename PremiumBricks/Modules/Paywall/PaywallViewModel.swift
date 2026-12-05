@@ -22,6 +22,33 @@ final class PaywallViewModel: ObservableObject {
         state == .purchasing || state == .restoring
     }
 
+    var isShowingResult: Bool {
+        switch state {
+        case .succeeded, .failed: true
+        case .idle, .purchasing, .restoring: false
+        }
+    }
+
+    var resultTitle: LocalizedStringKey {
+        switch state {
+        case .succeeded(.purchased): "You're all set"
+        case .succeeded(.restored): "Purchases restored"
+        case .failed(.purchaseFailed): "Purchase failed"
+        case .failed(.nothingToRestore): "Nothing to restore"
+        case .idle, .purchasing, .restoring: ""
+        }
+    }
+
+    var resultMessage: LocalizedStringKey {
+        switch state {
+        case .succeeded(.purchased): "Your Premium Bricks subscription is active."
+        case .succeeded(.restored): "Your Premium Bricks subscription is active again."
+        case .failed(.purchaseFailed): "Something went wrong. Please try again."
+        case .failed(.nothingToRestore): "We couldn't find any previous purchases."
+        case .idle, .purchasing, .restoring: ""
+        }
+    }
+
     init(purchaseService: any PurchaseService) {
         self.purchaseService = purchaseService
     }
@@ -60,6 +87,9 @@ final class PaywallViewModel: ObservableObject {
     }
 
     func dismissResult() {
+        guard isShowingResult else {
+            return
+        }
         state = .idle
     }
 }
