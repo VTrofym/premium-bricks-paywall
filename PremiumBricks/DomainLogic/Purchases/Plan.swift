@@ -5,13 +5,20 @@
 //  Created by Vova Trofymenko on 05.12.2026.
 //
 
-import Foundation
+import SwiftUI
 
 nonisolated enum Plan: CaseIterable, Identifiable, Sendable {
     case yearly
     case monthly
 
     var id: Self { self }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .yearly: "Yearly"
+        case .monthly: "Monthly"
+        }
+    }
 
     var displayPrice: String {
         switch self {

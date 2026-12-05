@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct PremiumBricksApp: App {
+    @StateObject private var paywallViewModel = PaywallViewModel(purchaseService: MockPurchaseService())
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            PaywallView(viewModel: paywallViewModel)
         }
     }
 }
